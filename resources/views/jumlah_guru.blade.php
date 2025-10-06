@@ -25,6 +25,37 @@
         </div>
 
     </div>
+    <footer class="text-white pt-5 pb-3 mt-5" style="background-color: #1d3596;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Tentang SMK YPC</h5>
+                <p>SMK YPC Tasikmalaya berkomitmen mencetak generasi muda yang siap belajar, siap berusaha, dan siap sukses.</p>
+                <p class="mb-0">Jl. Raya Tasikmalaya No.123, Tasikmalaya, Jawa Barat</p>
+                <p>Email: info@smkypc-tasikmalaya.sch.id | Telp: (0265) 123456</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Navigasi Cepat</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{{ route('home') }}" class="text-white text-decoration-none">Beranda</a></li>
+                    <li><a href="{{ route('profil') }}" class="text-white text-decoration-none">Profil</a></li>
+                    <li><a href="{{ route('galeri.publik') }}" class="text-white text-decoration-none">Galeri</a></li>
+                    <li><a href="{{ route('ekstrakurikuler') }}" class="text-white text-decoration-none">Ekstrakurikuler</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Ikuti Kami</h5>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white fs-5"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="bi bi-youtube"></i></a>
+                </div>
+                <p class="mt-3">&copy; {{ date('Y') }} SMK YPC Tasikmalaya. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
 </div>
 
 <style>

@@ -114,7 +114,7 @@
                         </a>
                     </li> --}}
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('total-guru') ? 'active' : '' }}" href="{{ route('jumlah.guru') }}">
+                        <a class="nav-link {{ request()->routeIs('total-guru') ? 'active' : '' }}" href="{{ route('total-guru') }}">
                             <i class="bi bi-person-badge-fill"></i> Jumlah Guru
                         </a>
                     </li>

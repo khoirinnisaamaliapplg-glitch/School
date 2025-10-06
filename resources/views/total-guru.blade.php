@@ -28,8 +28,6 @@
                         <th>Nama Guru</th>
                         <th>NIP</th>
                         <th>Mata Pelajaran</th>
-                        <th>Tahun Masuk</th>
-                        <th>Email</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -37,16 +35,14 @@
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td>
-                            <img src="{{ asset('storage/' . $guru->foto) }}" 
-                                 alt="{{ $guru->nama_guru }}" 
+                            <img src="{{ asset('storage/' . $guru->foto) }}"
+                                 alt="{{ $guru->nama_guru }}"
                                  width="60" height="60"
                                  class="img-fluid foto-guru border border-2 border-primary-subtle">
                         </td>
                         <td>{{ $guru->nama_guru }}</td>
                         <td>{{ $guru->nip ?? '-' }}</td>
                         <td>{{ $guru->mapel ?? '-' }}</td>
-                        <td>{{ $guru->tahun_masuk ?? '-' }}</td>
-                        <td class="text-break">{{ $guru->email ?? '-' }}</td>
                     </tr>
                     @empty
                     <tr>
@@ -105,7 +101,7 @@
 <script>
 $(document).ready(function () {
     $('#guruTable').DataTable({
-        responsive: true,   
+        responsive: true,
         autoWidth: false,
         language: {
             url: "//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json"

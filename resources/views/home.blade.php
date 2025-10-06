@@ -15,7 +15,7 @@
             <div class="carousel-item active">
                 <img src="{{ asset('assets/image/banner.jpg') }}" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Banner 1">
                 <div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center text-white">
-                    <h1 class="fw-bold animate__animated animate__fadeInDown">Selamat Datang di SMK YPC Tasikmalaya</h1>
+                    <h1 class="fw-bold animate__animated animate__fadeInDown">Selamat Datang di<br> SMK YPC Tasikmalaya</h1>
                     <p class="fs-5 animate__animated animate__fadeInUp animate__delay-1s">Siap Belajar, Siap Berusaha, Siap Sukses</p>
                     <a href="{{ route('profil') }}" class="btn btn-primary btn-lg animate__animated animate__fadeInUp animate__delay-2s">Pelajari Lebih Lanjut</a>
                 </div>
@@ -62,9 +62,9 @@
     <!-- 🎓 Sambutan Kepala Sekolah -->
     <div class="row align-items-center mb-5">
         <div class="col-md-3 text-center">
-            <img src="{{ asset('storage/'.$profil->foto_kepala_sekolah) }}" 
-                 alt="{{ $profil->nama_kepala_sekolah }}" 
-                 class="shadow-sm rounded" 
+            <img src="{{ asset('storage/'.$profil->foto_kepala_sekolah) }}"
+                 alt="{{ $profil->nama_kepala_sekolah }}"
+                 class="shadow-sm rounded"
                  style="width: 200px; height: 200px; object-fit: cover;">
             <h5 class="mt-3 fw-bold">{{ $profil->nama_kepala_sekolah }}</h5>
             <p class="text-muted mb-0">Kepala Sekolah</p>
@@ -96,47 +96,58 @@
         </div>
     </div>
 
-    <!-- 📰 Berita Kegiatan Sekolah -->
-   <section class="my-5 text-center">
-    <div class="container">
-        <h3 class="fw-bold mb-4" style="color:#1d3596;">Berita Kegiatan Sekolah</h3>
-        <div id="beritaCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="7000">
-            <div class="carousel-inner">
-                @php $chunks = $beritas->chunk(4); @endphp
-                @foreach($chunks as $chunkIndex => $chunk)
-                    <div class="carousel-item {{ $chunkIndex == 0 ? 'active' : '' }}">
-                        <div class="row justify-content-center gx-4">
-                            @foreach($chunk as $berita)
-                                <div class="col-10 col-sm-6 col-md-4 col-lg-3 mb-4">
-                                    <div class="card border-0 shadow-sm h-100 hover-scale overflow-hidden">
-                                        <a href="{{ route('detailBerita', $berita->id_berita) }}" class="stretched-link text-decoration-none text-dark">
-                                            <img src="{{ asset('storage/'.$berita->gambar) }}" 
-                                                 class="card-img-top" 
-                                                 alt="{{ $berita->judul }}" 
-                                                 style="object-fit: cover; height: 180px;">
-                                            <div class="card-body p-3">
-                                                <h6 class="fw-bold mb-1">{{ $berita->judul }}</h6>
-                                                <p class="text-muted small mb-0">{{ Str::limit($berita->deskripsi, 80) }}</p>
-                                            </div>
-                                        </a>
-                                    </div>
+
+    <!--  Berita Kegiatan Sekolah -->
+    <section class="my-5 text-center">
+        <div class="container">
+            <h3 class="fw-bold mb-4" style="color:#1d3596;">Berita Kegiatan Sekolah</h3>
+
+        <div id="beritaCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            @php
+                $chunks = $beritas->chunk(4);
+            @endphp
+
+            @foreach($chunks as $chunkIndex => $chunk)
+                <div class="carousel-item {{ $chunkIndex == 0 ? 'active' : '' }}">
+                    <div class="d-flex justify-content-center flex-wrap">
+                        @foreach($chunk as $berita)
+                            <div class="m-2" style="flex: 0 0 23%;">
+                                <div class="card border-0 shadow-sm h-100 hover-scale overflow-hidden">
+                                    <a href="{{ route('detailBerita', $berita->id_berita) }}" class="stretched-link text-decoration-none text-dark">
+                                        <img src="{{ asset('storage/'.$berita->gambar) }}"
+                                            class="card-img-top"
+                                            alt="{{ $berita->judul }}"
+                                            style="object-fit: cover; height: 180px;">
+                                        <div class="card-body p-3">
+                                            <h6 class="fw-bold mb-1">{{ $berita->judul }}</h6>
+                                            <p class="text-muted small mb-0">{{ Str::limit($berita->deskripsi, 80) }}</p>
+                                        </div>
+                                    </a>
                                 </div>
-                            @endforeach
-                        </div>
+                            </div>
+                        @endforeach
                     </div>
-                @endforeach
-            </div>
-            <!-- Panah dihapus -->
+                </div>
+            @endforeach
         </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#beritaCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#beritaCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
     </div>
-</section>
+    </section>
+
 
     <!-- 🖼️ Galeri Foto -->
     <section class="my-5 text-center">
         <div class="container">
             <h3 class="fw-bold mb-4" style="color:#1d3596;">Galeri Foto Sekolah</h3>
             <div class="row g-3 justify-content-center">
-                @foreach($galeris as $foto)
+                @foreach($galeris-> take(5) as $foto)
                     <div class="col-6 col-md-4 col-lg-3">
                         <div class="card border-0 shadow-sm overflow-hidden rounded-3 h-100">
                             <img src="{{ url($foto->file) }}" alt="{{ $foto->judul }}" title="{{ $foto->judul }}"
@@ -159,9 +170,9 @@
                 @foreach($ekskuls as $ekskul)
                     <div class="col-10 col-sm-6 col-md-4 col-lg-3">
                         <div class="card border-0 shadow-sm h-100 hover-scale">
-                            <img src="{{ asset('storage/'.$ekskul->gambar) }}" 
-                                 class="card-img-top" 
-                                 alt="{{ $ekskul->nama_eskul }}" 
+                            <img src="{{ asset('storage/'.$ekskul->gambar) }}"
+                                 class="card-img-top"
+                                 alt="{{ $ekskul->nama_eskul }}"
                                  style="height: 200px; object-fit: cover;">
                             <div class="card-body">
                                 <h5 class="fw-bold">{{ $ekskul->nama_eskul }}</h5>
@@ -213,6 +224,8 @@
 
 <!-- 💫 CSS tambahan -->
 <style>
+
+
 .hover-scale { transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .hover-scale:hover { transform: translateY(-5px) scale(1.03); box-shadow: 0 10px 18px rgba(0,0,0,0.15); }
 
