@@ -3,23 +3,13 @@
 @section('content')
 <div class="container mt-4">
 
-    <!-- Banner -->
-    <div class="banner position-relative mb-4">
-        <img src="{{ asset('assets/image/banner.jpg') }}" class="w-100" style="max-height: 400px; object-fit: cover;" alt="Banner Ekstrakurikuler">
-        <div class="position-absolute top-50 start-50 translate-middle text-center text-white banner-overlay">
-            <h1 class="fw-bold">Daftar Ekstrakurikuler SMK YPC Tasikmalaya</h1>
-            <p class="fs-5">Kegiatan ekstrakurikuler aktif di sekolah</p>
-        </div>
-    </div>
-
     <!-- Statistik Jumlah Ekstrakurikuler -->
     <div class="row mb-4">
-        <div class="col-12 col-md-4 mx-auto">
+        <div class="col-12 col-md-4 mx-auto animate-fade-up" style="animation-delay:0.2s;">
             <div class="card border-0 shadow-sm text-white text-center" style="background-color: #1d3596;">
                 <div class="card-body py-4">
                     <h5 class="card-title fs-5 fw-semibold">Jumlah Ekstrakurikuler</h5>
                     <h2 class="display-4 fw-bold">{{ $ekskuls?->count() ?? 0 }}</h2>
-
                     <p class="card-text">Ekstrakurikuler aktif di sekolah</p>
                 </div>
             </div>
@@ -28,15 +18,15 @@
 
     <!-- Pencarian -->
     <div class="row mb-4">
-        <div class="col-md-6 mx-auto">
+        <div class="col-md-6 mx-auto animate-fade-up" style="animation-delay:0.4s;">
             <input type="text" id="searchEskul" class="form-control" placeholder="Cari ekstrakurikuler...">
         </div>
     </div>
 
     <!-- Daftar Ekstrakurikuler -->
     <div class="row g-4" id="ekskulContainer">
-        @forelse ($ekskuls as $ekskul)
-            <div class="col-md-4 eskul-item">
+        @forelse ($ekskuls as $index => $ekskul)
+            <div class="col-md-4 eskul-item animate-fade-up" style="animation-delay: {{ 0.2 + $index * 0.2 }}s;">
                 <div class="card shadow-sm h-100 overflow-hidden hover-card position-relative">
                     <div class="card-img" style="background: url('{{ asset('storage/' . $ekskul->gambar) }}') center/cover no-repeat; height: 400px; border-radius: 10px;"></div>
                     <div class="overlay p-3">
@@ -54,6 +44,7 @@
 </div>
 
 <style>
+/* Hover Card */
 .hover-card {
     transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -61,6 +52,8 @@
     transform: scale(1.03);
     box-shadow: 0 15px 30px rgba(0,0,0,0.3);
 }
+
+/* Card Overlay */
 .card .overlay {
     position: absolute;
     bottom: 0;
@@ -70,11 +63,26 @@
     color: white;
     border-radius: 0 0 10px 10px;
 }
+
+/* Card Radius */
 .card {
     border-radius: 10px;
 }
+
+/* Card Image */
 .card-img {
     width: 100%;
+}
+
+/* Animasi Fade Up */
+.animate-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.8s ease forwards;
+}
+@keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
 }
 </style>
 

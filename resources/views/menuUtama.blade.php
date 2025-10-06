@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SMK YPC Tasikmalaya</title>
 
-   
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
@@ -17,9 +16,15 @@
             background-color: #f5f5f5;
         }
 
-        
+        /* Navbar selalu di atas */
         .navbar {
             background-color: #1d3596;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
 
         .navbar-brand {
@@ -33,8 +38,7 @@
         .navbar-brand img {
             width: 40px;
             height: 40px;
-            object-fit: contain; 
-            border-radius: 0; 
+            object-fit: contain;
         }
 
         .navbar-nav .nav-link {
@@ -52,16 +56,18 @@
             padding-right: 10px;
         }
 
-        /* Content */
+        /* Konten tidak ketutupan navbar */
         .content {
-            padding: 40px;
+            padding-top: 70px; /* tinggi navbar */
+            padding-left: 40px;
+            padding-right: 40px;
+            padding-bottom: 40px;
         }
 
         .content.no-padding {
-            padding: 0;
+            padding: 70px 0 0; /* tanpa padding kiri-kanan */
         }
 
-        /* Card Header */
         .card-header {
             background-color: #1d3596;
             color: white;
@@ -102,13 +108,13 @@
                             <i class="bi bi-images"></i> Galeri
                         </a>
                     </li>
-                    <li class="nav-item">
+                    {{-- <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('jumlah.murid') ? 'active' : '' }}" href="{{ route('jumlah.murid') }}">
-                            <i class="bi bi-people-fill"></i> Jumlah Murid
+                            <i class="bi bi-people-fill"></i> Jumlah Siswa
                         </a>
-                    </li>
+                    </li> --}}
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('jumlah.guru') ? 'active' : '' }}" href="{{ route('jumlah.guru') }}">
+                        <a class="nav-link {{ request()->routeIs('total-guru') ? 'active' : '' }}" href="{{ route('jumlah.guru') }}">
                             <i class="bi bi-person-badge-fill"></i> Jumlah Guru
                         </a>
                     </li>
@@ -117,7 +123,7 @@
         </div>
     </nav>
 
-    <!-- Content -->
+    <!-- Konten -->
     <div class="content @yield('content-class')">
         @yield('content')
     </div>

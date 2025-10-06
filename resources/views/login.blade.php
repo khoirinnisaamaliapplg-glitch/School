@@ -14,11 +14,16 @@
             background: url('assets/image/banner.jpg') no-repeat center center fixed;
             background-size: cover;
         }
+
         .overlay {
             background: rgba(0,0,0,0.5);
             position: absolute;
             inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
+
         .login-card {
             background: rgba(255,255,255,0.2);
             backdrop-filter: blur(10px);
@@ -28,37 +33,57 @@
             width: 100%;
             max-width: 400px;
             color: #fff;
+
+            /* Animasi */
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeSlideUp 1s ease forwards;
         }
+
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
         .login-card img {
             width: 90px;
             height: auto;
+            margin-bottom: 1rem;
+            animation: fadeSlideUp 1s ease 0.3s forwards;
+            opacity: 0;
         }
+
         .login-card button {
             background-color: rgba(29,53,150,0.85);
             color: #fff;
             border: none;
+            transition: all 0.3s ease;
         }
+
         .login-card button:hover {
             background-color: rgba(29,53,150,1);
+            transform: scale(1.03);
         }
+
         input {
             background: rgba(255,255,255,0.3);
             color: #fff;
             border: none;
+            transition: all 0.3s ease;
         }
+
         input::placeholder {
             color: #f0f0f0;
         }
+
         input:focus {
             border-color: #1d3596;
             box-shadow: 0 0 0 0.2rem rgba(29,53,150,0.25);
             background: rgba(255,255,255,0.4);
             color: #fff;
         }
-        label {
-            color: #fff;
-        }
-        .form-check-label {
+
+        label, .form-check-label {
             color: #fff;
         }
 
@@ -71,19 +96,15 @@
             .login-card img {
                 width: 70px;
             }
-            h4 {
-                font-size: 1.2rem;
-            }
-            p {
-                font-size: 0.9rem;
-            }
+            h4 { font-size: 1.2rem; }
+            p { font-size: 0.9rem; }
         }
     </style>
 </head>
 <body>
-    <div class="overlay d-flex justify-content-center align-items-center">
+    <div class="overlay">
         <div class="login-card text-center">
-            <img src="assets/image/logo4.png" alt="Logo Sekolah" class="mb-3">
+            <img src="assets/image/logo4.png" alt="Logo Sekolah">
             <h4 class="fw-bold mb-1">SMK YPC Tasikmalaya</h4>
             <p class="text-light mb-4">Masuk untuk melanjutkan</p>
 

@@ -3,14 +3,7 @@
 @section('content')
 <div class="container mt-5">
 
-    <!-- Banner -->
-    <div class="banner position-relative mb-4">
-        <img src="{{ asset('assets/image/hariguru.jpg') }}" class="w-100" style="max-height: 400px; object-fit: cover;" alt="Banner Murid">
-        <div class="position-absolute top-50 start-50 translate-middle text-center text-white banner-overlay">
-            <h1 class="fw-bold">Total Murid SMK YPC Tasikmalaya</h1>
-            <p class="fs-5">Daftar lengkap murid aktif di sekolah</p>
-        </div>
-    </div>
+  
 
     <!-- Statistik Jumlah Murid -->
     <div class="row mb-4">

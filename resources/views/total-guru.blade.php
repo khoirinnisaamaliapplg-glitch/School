@@ -3,15 +3,6 @@
 @section('content')
 <div class="container-fluid p-0">
 
-    <!-- Banner -->
-    <div class="banner position-relative mb-4">
-        <img src="{{ asset('assets/image/hariguru.jpg') }}" class="w-100" style="max-height: 400px; object-fit: cover;" alt="Banner Guru">
-        <div class="position-absolute top-50 start-50 translate-middle text-center text-white banner-overlay px-3">
-            <h1 class="fw-bold fs-2 fs-md-1">Total Guru SMK YPC Tasikmalaya</h1>
-            <p class="fs-6 fs-md-5">Daftar lengkap guru aktif di sekolah</p>
-        </div>
-    </div>
-
     <!-- Statistik Jumlah Guru -->
     <div class="row mb-4 justify-content-center">
         <div class="col-12 col-md-6 col-lg-4">
@@ -26,13 +17,13 @@
     </div>
 
     <!-- Tabel Guru -->
-    <div class="card border-0 shadow-sm p-3 mb-4">
-        <h4 class="fw-semibold mb-3" style="color:#1d3596;">Daftar Guru</h4>
+    <div class="card border-0 shadow-sm p-3 mb-4 bg-light bg-opacity-75">
+        <h4 class="fw-semibold mb-3 text-primary">Daftar Guru</h4>
         <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle" id="guruTable">
-                <thead class="table-dark">
+            <table class="table table-hover align-middle" id="guruTable">
+                <thead class="table-header-blue text-white">
                     <tr>
-                        <th>#</th>
+                        <th>No</th>
                         <th>Foto</th>
                         <th>Nama Guru</th>
                         <th>NIP</th>
@@ -46,7 +37,10 @@
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td>
-                            <img src="{{ asset('storage/' . $guru->foto) }}" alt="{{ $guru->nama_guru }}" width="50" class="rounded-circle img-fluid">
+                            <img src="{{ asset('storage/' . $guru->foto) }}" 
+                                 alt="{{ $guru->nama_guru }}" 
+                                 width="60" height="60"
+                                 class="img-fluid foto-guru border border-2 border-primary-subtle">
                         </td>
                         <td>{{ $guru->nama_guru }}</td>
                         <td>{{ $guru->nip ?? '-' }}</td>
@@ -55,9 +49,9 @@
                         <td class="text-break">{{ $guru->email ?? '-' }}</td>
                     </tr>
                     @empty
-                        <tr>
-                            <td colspan="7" class="text-center">Belum ada data guru.</td>
-                        </tr>
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Belum ada data guru.</td>
+                    </tr>
                     @endforelse
                 </tbody>
             </table>
@@ -66,11 +60,9 @@
 
 </div>
 
-<!-- Banner overlay & hover -->
+<!-- Styling -->
 <style>
-.banner-overlay {
-    text-shadow: 0 3px 6px rgba(0,0,0,0.6);
-}
+/* Hover card animasi */
 .hover-scale {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -79,17 +71,25 @@
     box-shadow: 0 10px 20px rgba(0,0,0,0.15);
 }
 
-/* Responsive tweak */
+/* Warna header tabel biru transparan */
+.table-header-blue {
+    background-color: rgba(29, 53, 150, 0.85) !important;
+}
+
+/* Efek hover lembut untuk baris tabel */
+.table-hover tbody tr:hover {
+    background-color: rgba(29, 53, 150, 0.1);
+    transition: background-color 0.3s ease;
+}
+
+/* Foto kotak dengan sudut lembut */
+.foto-guru {
+    object-fit: cover;
+    border-radius: 8px; /* sudut sedikit membulat */
+}
+
+/* Penyesuaian font responsif */
 @media (max-width: 768px) {
-    .banner-overlay h1 {
-        font-size: 1.4rem;
-    }
-    .banner-overlay p {
-        font-size: 0.9rem;
-    }
-    .card .display-5 {
-        font-size: 2rem;
-    }
     table th, table td {
         font-size: 0.85rem;
         white-space: nowrap;
