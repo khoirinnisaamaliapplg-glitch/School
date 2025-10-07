@@ -3,7 +3,7 @@
 @section('content')
 <div class="container-fluid p-0">
 
-    <!-- Statistik Jumlah Guru -->
+    {{-- Statistik Jumlah Guru --}}
     <div class="row mb-4 justify-content-center">
         <div class="col-12 col-md-6 col-lg-4">
             <div class="card border-0 shadow-sm text-white text-center hover-scale" style="background-color: #1d3596;">
@@ -16,97 +16,119 @@
         </div>
     </div>
 
-    <!-- Tabel Guru -->
-    <div class="card border-0 shadow-sm p-3 mb-4 bg-light bg-opacity-75">
-        <h4 class="fw-semibold mb-3 text-primary">Daftar Guru</h4>
-        <div class="table-responsive">
-            <table class="table table-hover align-middle" id="guruTable">
-                <thead class="table-header-blue text-white">
-                    <tr>
-                        <th>No</th>
-                        <th>Foto</th>
-                        <th>Nama Guru</th>
-                        <th>NIP</th>
-                        <th>Mata Pelajaran</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($gurus as $index => $guru)
-                    <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>
+    {{-- Card Daftar Guru --}}
+    <div class="card border-0 shadow-sm p-4 mb-4 bg-light bg-opacity-75">
+        <h4 class="fw-semibold mb-4 text-primary text-center">Daftar Guru</h4>
+
+        <div class="row g-4">
+            @forelse ($gurus as $guru)
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card border-0 shadow-sm hover-scale h-100 overflow-hidden">
+                        <!-- Foto Guru Full -->
+                        <div class="foto-wrapper">
                             <img src="{{ asset('storage/' . $guru->foto) }}"
                                  alt="{{ $guru->nama_guru }}"
-                                 width="60" height="60"
-                                 class="img-fluid foto-guru border border-2 border-primary-subtle">
-                        </td>
-                        <td>{{ $guru->nama_guru }}</td>
-                        <td>{{ $guru->nip ?? '-' }}</td>
-                        <td>{{ $guru->mapel ?? '-' }}</td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="7" class="text-center text-muted">Belum ada data guru.</td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                                 class="foto-guru">
+                        </div>
+
+                        <!-- Informasi Guru -->
+                        <div class="card-body text-center p-3 bg-white">
+                            <h6 class="fw-bold text-dark mb-1">{{ $guru->nama_guru }}</h6>
+                            <small class="text-muted d-block mb-1">{{ $guru->nip ?? '-' }}</small>
+                            <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-2 rounded-pill">
+                                {{ $guru->mapel ?? '-' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="col-12 text-center text-muted py-4">
+                    Belum ada data guru.
+                </div>
+            @endforelse
         </div>
     </div>
+    <!-- Footer -->
+<footer class="text-white pt-5 pb-3 mt-5" style="background-color: #1d3596;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Tentang SMK YPC</h5>
+                <p>SMK YPC Tasikmalaya berkomitmen mencetak generasi muda yang siap belajar, siap berusaha, dan siap sukses.</p>
+                <p class="mb-0">Jl. Raya Tasikmalaya No.123, Tasikmalaya, Jawa Barat</p>
+                <p>Email: info@smkypc-tasikmalaya.sch.id | Telp: (0265) 123456</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Navigasi Cepat</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{{ route('home') }}" class="text-white text-decoration-none">Beranda</a></li>
+                    <li><a href="{{ route('profil') }}" class="text-white text-decoration-none">Profil</a></li>
+                    <li><a href="{{ route('galeri.publik') }}" class="text-white text-decoration-none">Galeri</a></li>
+                    <li><a href="{{ route('ekstrakurikuler') }}" class="text-white text-decoration-none">Ekstrakurikuler</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Ikuti Kami</h5>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white fs-5"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="bi bi-youtube"></i></a>
+                </div>
+                <p class="mt-3">&copy; {{ date('Y') }} SMK YPC Tasikmalaya. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
 
 </div>
 
 <!-- Styling -->
 <style>
-/* Hover card animasi */
+/* ======== Foto Guru Full ======== */
+.foto-wrapper {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3/4; /* proporsi foto lebih tinggi */
+    overflow: hidden;
+    border-radius: 0;
+}
+
+.foto-guru {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+    display: block;
+}
+
+/* Efek zoom saat hover */
+.card:hover .foto-guru {
+    transform: scale(1.08);
+}
+
+/* Card tampilan umum */
 .hover-scale {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: all 0.3s ease;
+    border-radius: 10px;
 }
 .hover-scale:hover {
-    transform: translateY(-5px) scale(1.03);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
 }
 
-/* Warna header tabel biru transparan */
-.table-header-blue {
-    background-color: rgba(29, 53, 150, 0.85) !important;
-}
-
-/* Efek hover lembut untuk baris tabel */
-.table-hover tbody tr:hover {
+/* Badge mapel */
+.bg-primary-subtle {
     background-color: rgba(29, 53, 150, 0.1);
-    transition: background-color 0.3s ease;
+    border: 1px solid rgba(29, 53, 150, 0.3);
 }
 
-/* Foto kotak dengan sudut lembut */
-.foto-guru {
-    object-fit: cover;
-    border-radius: 8px; /* sudut sedikit membulat */
-}
-
-/* Penyesuaian font responsif */
+/* Responsif */
 @media (max-width: 768px) {
-    table th, table td {
-        font-size: 0.85rem;
-        white-space: nowrap;
+    .foto-wrapper {
+        aspect-ratio: 3/4;
     }
 }
 </style>
-
-<!-- DataTables -->
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-<script>
-$(document).ready(function () {
-    $('#guruTable').DataTable({
-        responsive: true,
-        autoWidth: false,
-        language: {
-            url: "//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json"
-        }
-    });
-});
-</script>
 @endsection

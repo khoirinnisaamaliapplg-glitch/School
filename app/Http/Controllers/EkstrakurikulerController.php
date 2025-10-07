@@ -66,7 +66,7 @@ class EkstrakurikulerController extends Controller
         return redirect()->route('admin.eskul')->with('success', 'Data berhasil diupdate');
     }
 
-    public function destroy(Ekstrakurikuler $ekskul)
+   public function destroy(Ekstrakurikuler $ekskul)
     {
         if ($ekskul->gambar) {
             \Storage::disk('public')->delete($ekskul->gambar);
@@ -76,4 +76,5 @@ class EkstrakurikulerController extends Controller
 
         return redirect()->route('admin.eskul')->with('success', 'Data berhasil dihapus');
     }
+
 }

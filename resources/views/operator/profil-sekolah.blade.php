@@ -17,7 +17,7 @@
                 <!-- Banner / Foto Sekolah -->
                 <div class="mb-4 text-center">
                     @if($profil->foto_sekolah)
-                        <img src="{{ asset('storage/'.$profil->foto_sekolah) }}" 
+                        <img src="{{ asset('storage/'.$profil->foto_sekolah) }}"
                              alt="Foto Sekolah" class="img-fluid rounded shadow" style="max-height:250px;">
                     @else
                         <p class="text-muted">Foto sekolah belum ada</p>
@@ -29,7 +29,7 @@
                     <div class="col-md-6 text-center">
                         <h6 class="fw-bold">Logo Sekolah</h6>
                         @if($profil->logo)
-                            <img src="{{ asset('storage/'.$profil->logo) }}" 
+                            <img src="{{ asset('storage/'.$profil->logo) }}"
                                  alt="Logo Sekolah" width="120" height="120" class="img-thumbnail">
                         @else
                             <p class="text-muted">Logo belum ada</p>
@@ -38,8 +38,8 @@
                     <div class="col-md-6 text-center">
                         <h6 class="fw-bold">Foto Kepala Sekolah</h6>
                        @if($profil->foto_kepala_sekolah)
-                            <img src="{{ asset('storage/'.$profil->foto_kepala_sekolah) }}" 
-                                alt="Foto Kepala Sekolah" 
+                            <img src="{{ asset('storage/'.$profil->foto_kepala_sekolah) }}"
+                                alt="Foto Kepala Sekolah"
                                 class="img-thumbnail" width="200">
                         @else
                             <p class="text-muted">Foto kepala sekolah belum ada.</p>

@@ -41,7 +41,7 @@ class OperatorEkstrakurikulerController extends Controller
 
     public function edit(Ekstrakurikuler $ekskul)
     {
-        return view('operator.ekskul-edit', compact('ekskul'));
+        return view('operator.ekskul.edit', compact('ekskul'));
     }
 
     public function update(Request $request, Ekstrakurikuler $ekskul)

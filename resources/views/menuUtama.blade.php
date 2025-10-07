@@ -76,7 +76,7 @@
     </style>
 </head>
 <body>
-    <!-- Navbar -->
+     {{-- Navbar --}}
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
             <a class="navbar-brand" href="{{ route('home') }}">
@@ -108,14 +108,14 @@
                             <i class="bi bi-images"></i> Galeri
                         </a>
                     </li>
-                    {{-- <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('jumlah.murid') ? 'active' : '' }}" href="{{ route('jumlah.murid') }}">
-                            <i class="bi bi-people-fill"></i> Jumlah Siswa
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('total-murid') ? 'active' : '' }}" href="{{ route('total-murid') }}">
+                            <i class="bi bi-people-fill"></i> Siswa
                         </a>
-                    </li> --}}
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('total-guru') ? 'active' : '' }}" href="{{ route('total-guru') }}">
-                            <i class="bi bi-person-badge-fill"></i> Jumlah Guru
+                            <i class="bi bi-person-badge-fill"></i> Guru
                         </a>
                     </li>
                 </ul>
@@ -123,12 +123,12 @@
         </div>
     </nav>
 
-    <!-- Konten -->
+    {{-- konten --}}
     <div class="content @yield('content-class')">
         @yield('content')
     </div>
 
-    <!-- Bootstrap JS -->
+    {{--  Bootstrap JS --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

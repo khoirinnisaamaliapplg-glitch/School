@@ -3,15 +3,6 @@
 @section('content')
 <div class="container mt-4">
 
-    <!-- Banner -->
-    <div class="banner position-relative mb-4">
-        <img src="{{ asset('assets/image/banner.jpg') }}" class="w-100" style="max-height: 400px; object-fit: cover;" alt="Banner Ekstrakurikuler">
-        <div class="position-absolute top-50 start-50 translate-middle text-center text-white banner-overlay">
-            <h1 class="fw-bold">Daftar Ekstrakurikuler SMK YPC Tasikmalaya</h1>
-            <p class="fs-5">Kegiatan ekstrakurikuler aktif di sekolah</p>
-        </div>
-    </div>
-
     <!-- Statistik Jumlah Ekstrakurikuler -->
     <div class="row mb-4">
         <div class="col-12 col-md-4 mx-auto">
@@ -28,9 +19,9 @@
     <!-- Daftar Ekstrakurikuler -->
     <div class="card shadow-sm">
         <div class="card-body">
-            <!-- <a href="{{ route('operator.ekskul.create') }}" class="btn btn-primary mb-3">
+             <a href="{{ route('operator.ekskul.create') }}" class="btn btn-primary mb-3">
                 <i class="bi bi-plus-circle"></i> Tambah Ekstrakurikuler
-            </a> -->
+            </a>
 
             <table class="table table-bordered table-striped">
                 <thead class="table-dark">

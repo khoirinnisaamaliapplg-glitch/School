@@ -15,8 +15,8 @@ class SiswaController extends Controller
     }
     public function indexPublik()
     {
-        $siswas = Siswa::all(); // Ambil semua siswa
-        $gurus = Guru::all();   
+        $siswas = Siswa::all();
+
 
         return view('total-murid', compact('siswas', 'gurus'));
     }
@@ -31,10 +31,12 @@ class SiswaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nisn'          => 'required|unique:siswas',
-            'nama_siswa'    => 'required',
+            'nisn' => 'required|unique:siswas',
+            'nama_siswa' => 'required',
             'jenis_kelamin' => 'required|in:L,P',
-            'tahun_masuk'   => 'required|digits:4',
+            'tahun_masuk' => 'required|digits:4',
+        ], [
+            'nisn.unique' => 'NISN sudah terdaftar, silakan gunakan yang lain.',
         ]);
 
         Siswa::create($request->all());
@@ -42,7 +44,7 @@ class SiswaController extends Controller
         return redirect()->route('admin.murid')->with('success', 'Murid berhasil ditambahkan');
     }
 
-   
+
    // Form edit siswa
     public function edit($id)
     {

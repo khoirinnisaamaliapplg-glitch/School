@@ -6,9 +6,9 @@
     <h2 class="mb-4 text-primary">Galeri Sekolah</h2>
 
     <!-- Tombol CRUD -->
-    <!-- <div class="mb-3">
+     <div class="mb-3">
         <a href="{{ route('operator.galeri.create') }}" class="btn btn-primary me-2">Tambah</a>
-    </div> -->
+    </div>
 
     <div class="card shadow-sm">
         <div class="card-body">

@@ -2,8 +2,8 @@
 
 @section('content')
 <div class="container mt-4">
-    <!-- <h2>Daftar Berita</h2>
-    <a href="{{ route('operator.berita-create') }}" class="btn btn-primary mb-3">Tambah Berita</a> -->
+     <h2>Daftar Berita</h2>
+    <a href="{{ route('operator.berita-create') }}" class="btn btn-primary mb-3">Tambah Berita</a>
 
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>

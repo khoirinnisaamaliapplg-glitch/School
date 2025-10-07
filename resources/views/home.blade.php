@@ -2,7 +2,7 @@
 @section('content-class', 'no-padding')
 @section('content')
 
-<!-- 🎠 Hero Carousel -->
+<!--  Hero Carousel -->
 <div id="heroCarousel" class="carousel slide carousel-fade position-relative" data-bs-ride="carousel" data-bs-interval="4000" data-bs-pause="hover">
         <div class="carousel-indicators">
             <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
@@ -11,40 +11,60 @@
             <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
         </div>
 
-        <div class="carousel-inner">
+        <div class="carousel-inner ">
             <div class="carousel-item active">
                 <img src="{{ asset('assets/image/banner.jpg') }}" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Banner 1">
                 <div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center text-white">
-                    <h1 class="fw-bold animate__animated animate__fadeInDown">Selamat Datang di<br> SMK YPC Tasikmalaya</h1>
-                    <p class="fs-5 animate__animated animate__fadeInUp animate__delay-1s">Siap Belajar, Siap Berusaha, Siap Sukses</p>
-                    <a href="{{ route('profil') }}" class="btn btn-primary btn-lg animate__animated animate__fadeInUp animate__delay-2s">Pelajari Lebih Lanjut</a>
+                    <div style="background-color: rgba(0, 0, 0, 0.5); display: inline-block; padding: 10px 20px; border-radius: 10px;">
+                        <h1 class="fw-bold animate__animated animate__fadeInDown text-white mb-2">
+                            Selamat Datang di<br> SMK YPC Tasikmalaya
+                        </h1>
+                        <p class="fs-5 animate__animated animate__fadeInUp animate__delay-1s text-white mb-0">
+                            Siap Belajar, Siap Berusaha, Siap Sukses
+                        </p>
+
+                    <a href="{{ route('profil') }}" class="btn btn-primary btn-lg animate__animated animate__fadeInUp animate__delay-2s ">Pelajari Lebih Lanjut</a>
+                    </div>
+
                 </div>
             </div>
 
             <div class="carousel-item">
                 <img src="{{ asset('assets/image/banner2.jpg') }}" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Banner 2">
                 <div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center text-white">
-                    <h1 class="fw-bold animate__animated animate__fadeInDown">Lingkungan Belajar Modern</h1>
-                    <p class="fs-5 animate__animated animate__fadeInUp animate__delay-1s">Fasilitas lengkap untuk mendukung prestasi siswa</p>
-                    <a href="{{ route('galeri.publik') }}" class="btn btn-primary btn-lg animate__animated animate__fadeInUp animate__delay-2s">Lihat Galeri</a>
+                     <div style="background-color: rgba(0, 0, 0, 0.5); display: inline-block; padding: 15px 25px; border-radius: 10px;">
+                        <h1 class="fw-bold animate__animated animate__fadeInDown">Lingkungan Belajar Modern</h1>
+                         <p class="fs-5 animate__animated animate__fadeInUp animate__delay-1s">Fasilitas lengkap untuk mendukung prestasi siswa</p>
+                         <a href="{{ route('galeri.publik') }}" class="btn btn-primary btn-lg animate__animated animate__fadeInUp animate__delay-2s">Lihat Galeri</a>
+                    </div>
+
                 </div>
             </div>
 
             <div class="carousel-item">
                 <img src="{{ asset('assets/image/hariguru.jpg') }}" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Banner 3">
                 <div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center text-white">
-                    <h1 class="fw-bold animate__animated animate__fadeInDown">Guru Profesional</h1>
-                    <p class="fs-5 animate__animated animate__fadeInUp animate__delay-1s">Mendampingi siswa menuju prestasi terbaik</p>
-                    <a href="{{ route('home') }}" class="btn btn-primary btn-lg animate__animated animate__fadeInUp animate__delay-2s">Beranda</a>
+
+                    <div style="background-color: rgba(0, 0, 0, 0.5); display: inline-block; padding: 15px 25px; border-radius: 10px;">
+                         <h1 class="fw-bold animate__animated animate__fadeInDown">Guru Profesional</h1>
+                        <p class="fs-5 animate__animated animate__fadeInUp animate__delay-1s">Mendampingi siswa menuju prestasi terbaik</p>
+                        <a href="{{ route('home') }}" class="btn btn-primary btn-lg animate__animated animate__fadeInUp animate__delay-2s">Beranda</a>
+                    </div>
+
                 </div>
             </div>
 
             <div class="carousel-item">
                 <img src="{{ asset('assets/image/clorine.jpg') }}" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Banner 4">
                 <div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center text-white">
-                    <h1 class="fw-bold animate__animated animate__fadeInDown">Ekstrakurikuler Beragam</h1>
-                    <p class="fs-5 animate__animated animate__fadeInUp animate__delay-1s">Kembangkan bakat dan minat siswa</p>
-                    <a href="{{ route('ekstrakurikuler') }}" class="btn btn-primary btn-lg animate__animated animate__fadeInUp animate__delay-2s">Lihat Ekstrakurikuler</a>
+
+                    <div style="background-color: rgba(0, 0, 0, 0.5); display: inline-block; padding: 15px 25px; border-radius: 10px;">
+                        <h1 class="fw-bold animate__animated animate__fadeInDown">Ekstrakurikuler Beragam</h1>
+                        <p class="fs-5 animate__animated animate__fadeInUp animate__delay-1s">Kembangkan bakat dan minat siswa</p>
+                         <a href="{{ route('ekstrakurikuler') }}" class="btn btn-primary btn-lg animate__animated animate__fadeInUp animate__delay-2s">Lihat Ekstrakurikuler</a>
+                    </div>
+
+
                 </div>
             </div>
         </div>
@@ -56,10 +76,12 @@
             <span class="carousel-control-next-icon"></span>
         </button>
     </div>
-<!-- 🌼 Konten Halaman -->
+
+
+<!--  Konten Halaman -->
 <div class="py-5 px-3" style="background-color: #f0f2f5; min-height: 100vh;">
 
-    <!-- 🎓 Sambutan Kepala Sekolah -->
+    <!--  Sambutan Kepala Sekolah -->
     <div class="row align-items-center mb-5">
         <div class="col-md-3 text-center">
             <img src="{{ asset('storage/'.$profil->foto_kepala_sekolah) }}"
@@ -77,7 +99,7 @@
         </div>
     </div>
 
-    <!-- 📊 Statistik Sekolah -->
+    <!-- Statistik Sekolah -->
     <h4 class="fw-semibold mb-4 text-center" style="color:#1d3596;">Statistik Sekolah</h4>
     <div class="row mb-5 g-4 justify-content-center">
         <div class="col-md-4">
@@ -142,27 +164,56 @@
     </section>
 
 
-    <!-- 🖼️ Galeri Foto -->
-    <section class="my-5 text-center">
-        <div class="container">
-            <h3 class="fw-bold mb-4" style="color:#1d3596;">Galeri Foto Sekolah</h3>
-            <div class="row g-3 justify-content-center">
-                @foreach($galeris-> take(5) as $foto)
-                    <div class="col-6 col-md-4 col-lg-3">
-                        <div class="card border-0 shadow-sm overflow-hidden rounded-3 h-100">
-                            <img src="{{ url($foto->file) }}" alt="{{ $foto->judul }}" title="{{ $foto->judul }}"
-                                 class="img-fluid gallery-img" style="width:100%; height:220px; object-fit:cover;">
-                            <div class="card-body text-center p-2">
-                                <small class="text-dark fw-semibold">{{ $foto->judul }}</small>
-                            </div>
+    <!--  Galeri Foto -->
+   <section class="my-5 text-center">
+    <div class="container">
+        <h3 class="fw-bold mb-4" style="color:#1d3596;">Galeri Foto Sekolah</h3>
+
+        <div id="galeriCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-inner">
+
+                @php
+                    $chunks = $galeris->take(6)->chunk(2);
+                @endphp
+
+                @foreach($chunks as $chunkIndex => $chunk)
+                    <div class="carousel-item {{ $chunkIndex == 0 ? 'active' : '' }}">
+                        <div class="row justify-content-center">
+                            @foreach($chunk as $foto)
+                                <div class="col-10 col-md-5 mb-3">
+                                    <div class="card border-0 shadow-sm overflow-hidden rounded-3 h-100">
+                                        <img src="{{ url($foto->file) }}"
+                                             alt="{{ $foto->judul }}"
+                                             title="{{ $foto->judul }}"
+                                             class="d-block w-100"
+                                             style="height: 300px; object-fit: cover;">
+                                        <div class="card-body text-center p-2">
+                                            <small class="text-dark fw-semibold">{{ $foto->judul }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
                 @endforeach
+
             </div>
+
+            <!-- Tombol navigasi -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#galeriCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"></span>
+                <span class="visually-hidden">Sebelumnya</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#galeriCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-dark rounded-circle p-2"></span>
+                <span class="visually-hidden">Selanjutnya</span>
+            </button>
         </div>
+    </div>
     </section>
 
-    <!-- 🎯 Ekstrakurikuler -->
+
+    <!--  Ekstrakurikuler -->
     <section class="my-5 text-center">
         <div class="container">
             <h3 class="fw-bold mb-4" style="color:#1d3596;">Ekstrakurikuler</h3>
@@ -189,7 +240,7 @@
 
 </div>
 
-<!-- 🌍 Footer -->
+<!-- Footer -->
 <footer class="text-white pt-5 pb-3 mt-5" style="background-color: #1d3596;">
     <div class="container">
         <div class="row">
@@ -222,7 +273,7 @@
     </div>
 </footer>
 
-<!-- 💫 CSS tambahan -->
+<!-- CSS tambahan -->
 <style>
 
 

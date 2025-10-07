@@ -28,6 +28,8 @@ class GuruController extends Controller
             'nip'       => 'required|unique:gurus',
             'mapel'     => 'required',
             'foto'      => 'required|image|mimes:jpg,png,jpeg|max:2048'
+        ], [
+            'nip.unique' => 'NIP sudah terdaftar, silakan gunakan yang lain.',
         ]);
 
         // Simpan foto
